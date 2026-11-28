@@ -1,0 +1,59 @@
+
+name: Daily Profile Update
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-profile:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update README
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          from datetime import datetime, timezone
+          import re
+
+          path = Path("README.md")
+          content = path.read_text(encoding="utf-8")
+          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+          updated = (
+              "<!-- LAST_UPDATED_START -->\n"
+              f"<sub>Profile automatically updated: {today}</sub>\n"
+              "<!-- LAST_UPDATED_END -->"
+          )
+
+          content = re.sub(
+              r"<!-- LAST_UPDATED_START -->.*?<!-- LAST_UPDATED_END -->",
+              updated,
+              content,
+              flags=re.DOTALL
+          )
+
+          path.write_text(content, encoding="utf-8")
+          PY
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: update profile date"
+            git push
+          fi
