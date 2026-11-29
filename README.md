@@ -3,7 +3,7 @@
 
 # Kübra Emektar
 
-**Full-Stack AI Engineer**
+**Full-Stack AI Developer**
 
 Software Engineering · Artificial Intelligence · Intelligent Systems
 
@@ -98,8 +98,14 @@ multi-agent architectures.
 
 ---
 
+---
+
 <div align="center">
 
 *Building at the intersection of code, data and intelligence.*
+
+<!-- LAST_UPDATED_START -->
+<sub>Profile automatically updated: 2026-11-29</sub>
+<!-- LAST_UPDATED_END -->
 
 </div>
