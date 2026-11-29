@@ -5,7 +5,7 @@
 
 **Full-Stack AI Developer**
 
-Software Engineering · Artificial Intelligence · Intelligent Systems
+Software Development · Artificial Intelligence · Intelligent Systems
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-21262D?style=for-the-badge&logo=linkedin&logoColor=58A6FF)](https://www.linkedin.com/in/kkubrae)
 [![Kaggle](https://img.shields.io/badge/Kaggle-21262D?style=for-the-badge&logo=kaggle&logoColor=20BEFF)](https://www.kaggle.com/kubraemektar)
