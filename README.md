@@ -1,7 +1,7 @@
 
 <div align="center">
 
-# Kübra 👋
+# Kubra Emektar
 
 **Full-Stack AI Developer**
 
