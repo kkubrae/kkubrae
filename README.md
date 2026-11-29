@@ -19,7 +19,7 @@ Software Engineering · Artificial Intelligence · Intelligent Systems
 
 Software developer with an engineering background and 
 around two years of professional experience in enterprise 
-software development and cybersecurity.
+software development.
 
 I build scalable web applications and AI-driven systems, 
 combining frontend and backend engineering with 
