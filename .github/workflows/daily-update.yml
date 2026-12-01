@@ -3,15 +3,20 @@ name: Daily Profile Update
 
 on:
   schedule:
-    - cron: '0 9 * * *'
+    - cron: '17 9 * * *'
   workflow_dispatch:
 
 permissions:
   contents: write
 
+concurrency:
+  group: daily-profile-update
+  cancel-in-progress: false
+
 jobs:
   update-profile:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
 
     steps:
       - name: Checkout repository
@@ -21,12 +26,16 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          from datetime import datetime, timezone
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
           import re
 
           path = Path("README.md")
           content = path.read_text(encoding="utf-8")
-          today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+          today = datetime.now(
+              ZoneInfo("Europe/Oslo")
+          ).strftime("%Y-%m-%d")
 
           updated = (
               "<!-- LAST_UPDATED_START -->\n"
@@ -34,14 +43,25 @@ jobs:
               "<!-- LAST_UPDATED_END -->"
           )
 
-          content = re.sub(
-              r"<!-- LAST_UPDATED_START -->.*?<!-- LAST_UPDATED_END -->",
-              updated,
-              content,
-              flags=re.DOTALL
+          pattern = (
+              r"<!-- LAST_UPDATED_START -->"
+              r".*?"
+              r"<!-- LAST_UPDATED_END -->"
           )
 
+          if re.search(pattern, content, flags=re.DOTALL):
+              content = re.sub(
+                  pattern,
+                  updated,
+                  content,
+                  flags=re.DOTALL
+              )
+          else:
+              content = content.rstrip() + "\n\n" + updated + "\n"
+
           path.write_text(content, encoding="utf-8")
+
+          print(f"Profile update date: {today}")
           PY
 
       - name: Commit and push
@@ -52,7 +72,7 @@ jobs:
           git add README.md
 
           if git diff --cached --quiet; then
-            echo "No changes to commit."
+            echo "Profile already updated today."
           else
             git commit -m "chore: update profile date"
             git push
