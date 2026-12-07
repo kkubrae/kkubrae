@@ -1,6 +1,6 @@
 
 <div align="center">
-
+ 
 # Kubra Emektar
 
 **Full-Stack AI Developer**
